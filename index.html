@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion </title>
+    <style>
+        body {
+            background-color: rgb(200, 234, 249);
+            font-family: sans-serif;
+            justify-content: center;
+            display:flex;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-box {
+            background-color: rgb(180, 206, 234);
+            padding: 20%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0,1);
+            width: 300px;
+        }
+        h2 {
+            text-align: center;
+            color: rgb(34, 34, 30);
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px
+        }
+        .password-wrapper {
+            position: relative;
+        }
+        .toggle-password {
+            position:absolute;
+            right:10px;
+            top:50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            color: rgb(239, 215, 185);
+        }
+        button:hover {
+            background-color:rgb(243, 217, 187) ;
+        }
+        .message {
+            margin-top: 10px;
+            text-align: center;
+            font-weight:bold;
+        }
+        .success {
+            color:rgb(127, 121, 161)
+        }
+        .error {
+            color:rgb(209, 81, 81)
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h2>Se connecter</h2>
+        <input type="email" id="email" placeholder= "Adresse email">
+        <div class="password-wrapper">
+            <input type="password" id="password"placeholder="Mot de passe">
+            <button onclick="login()">Connexion</button>
+        </div>
+        
+    </div>
+    <script>
+        function login() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const message = document.getElementById('message');
+            const correctadressemail = "eyaexample.com";
+            const correctmotdepass = "789456";
+
+
+            if (email === correctEmail password === correctPassword) {
+                message.textContent = "connexion réussie";
+                message.className = "message success";
+            } else {
+                message.textContent = "Email ou mot de passe incorrect";
+                message.className = "message error";
+            }
+        }
+        function togglePassword() {
+            const passwordInput = document.getElementById("password");
+            passwordInput.type = passwordInput.type ==="password" ? "text" : "password";
+        }
+        document.addEventListener('keydown',function(e) {
+            if (e.key === "Enter") {
+                login();
+            }
+        });
+        
+    </script>
+    
+    
+</body>
+</html>
